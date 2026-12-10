@@ -63,7 +63,7 @@ export function useCheckIn() {
             user_id: planData.user_id,
             title: planData.title,
             summary: planData.summary,
-            status: "draft",
+            status: "preview",
             tasks: planData.tasks.map((task: Task, index: number) => ({
               id: task.id || `t-${index + 1}`,
               order: task.order ?? index + 1,

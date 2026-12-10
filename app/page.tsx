@@ -33,7 +33,7 @@ export default function Home() {
         style={{ backgroundImage: `url('/background.jpg')` }}
       />
       <div className="absolute inset-0 bg-black/30" />
-      <div className="relative z-10 max-w-2xl w-full bg-white/90 backdrop-blur-md rounded-[32px] shadow-2xl px-6 py-4 flex flex-col justify-between">
+      <div className="relative z-10 max-w-3xl w-full bg-white/90 backdrop-blur-md rounded-4xl shadow-2xl px-6 py-4 flex flex-col justify-between">
         <Header />
         <Logo />
         {currentView}
