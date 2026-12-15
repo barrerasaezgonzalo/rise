@@ -1,129 +1,144 @@
+
+
 # Rise 🌿
 
-Rise es una aplicación de bienestar personal que ayuda a convertir cómo te sientes en acciones pequeñas, concretas y realistas.
+**Small actions. Real progress.**
 
-La experiencia comienza con un breve check-in guiado. A partir de tus respuestas, Rise genera un plan de 7 días con acciones adaptadas a tu momento actual.
+Rise is a personal wellness application that turns how you feel into small, concrete, and realistic actions.
 
-## Qué puedes hacer
+It starts with a guided check-in. Based on your answers, Rise generates a personalized 7-day plan with activities adapted to your current situation.
 
-- Responder un check-in breve
-- Generar un plan personalizado de 7 items
-- Marcar acciones como realizadas
-- Marcar acciones que fueron difíciles
-- Completar o cancelar un plan
-- Revisar planes anteriores
-- Ver el detalle y progreso de cada ciclo
-- Eliminar planes del historial
-- Iniciar sesión con Google para guardar tu progreso
+The goal isn't to complete everything perfectly. It's to identify what feels achievable, recognize what was difficult, and use that insight to build a more realistic next cycle.
 
-## Flujo principal
+[**Live Demo**](https://rise-inky-rho.vercel.app)
+
+---
+
+## Features
+
+- **Guided check-in** — Reflect on your current state through a short questionnaire.
+- **Personalized plans** — Generate a 7-day plan based on your check-in.
+- **Action tracking** — Mark activities as completed or difficult.
+- **Plan management** — Complete or cancel an active plan.
+- **Plan history** — Review previous cycles and their progress.
+- **Progress details** — Explore individual plans and their activities.
+- **Google Authentication** — Sign in and keep your progress saved.
+- **Responsive interface** — Use Rise across different screen sizes.
+
+## How It Works
 
 ```text
 Check-in
    ↓
-Generación del plan
+AI-generated plan
    ↓
-Plan activo de 7 items
+7-day active plan
    ↓
-Seguimiento de acciones
+Daily action tracking
    ↓
-Completar / cancelar
+Complete or cancel
    ↓
-Historial y progreso
+History & progress
 ```
 
-## Stack
+Each cycle provides information that can help make the next plan more realistic.
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Supabase
-  - Auth
-  - PostgreSQL
-  - Row Level Security
-- Groq
-- Lucide React
+## Design Principles
 
-## Arquitectura
+- **Small actionable steps** — Focus on manageable actions instead of overwhelming goals.
+- **Adaptive planning** — Plans are generated according to the user's current situation.
+- **Progress without pressure** — Difficult actions are part of the process, not a failure.
+- **Reflection over perfection** — Each completed or cancelled cycle contributes to understanding progress.
 
-Rise separa responsabilidades entre estado, lógica y acceso a datos.
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend & Database | Supabase, PostgreSQL |
+| Authentication | Supabase Auth, Google |
+| AI | Groq |
+| Icons | Lucide React |
+
+## Architecture
+
+Rise follows a layered architecture:
 
 ```text
 Components
-   ↓
+    ↓
 Hooks
-   ↓
-Providers / API hooks
-   ↓
+    ↓
+Providers / API Hooks
+    ↓
 Next.js Route Handlers
-   ↓
+    ↓
 Supabase / Groq
 ```
 
-### Hooks principales
+### Main Hooks
 
 - `useActivePlan`
-
 - `useCheckIn`
-
 - `useHistoryPlans`
-
-- `useHistoryPlans`
-
 - `useAuth`
-
 - `usePlanView`
 
-## Seguridad
+## Security
 
-Las operaciones privadas se realizan mediante Route Handlers de Next.js.
+Private operations are handled through Next.js Route Handlers.
 
-Cada endpoint valida la sesión del usuario antes de acceder a los datos:
+Each endpoint validates the authenticated user session using Supabase Auth. Database queries are scoped by `user_id`, with Row Level Security (RLS) policies providing an additional layer of protection.
 
-```ts
-const {
-  data: { user },
-} = await supabase.auth.getUser();
-```
+## Data States
 
-Las consultas también se restringen por `user_id`, junto con políticas RLS en Supabase.
+**Plan status**
 
-## Estados del plan
+`preview` · `active` · `completed` · `cancelled`
 
-```ts
-"preview" | "active" | "completed" | "cancelled";
-```
+**Action status**
 
-## Estados de las acciones
+`pending` · `completed` · `rejected`
 
-```ts
-"pending" | "completed" | "rejected";
-```
+## Screenshots
 
-## Desarrollo
+### Check-in
 
-Instala las dependencias:
+![Rise Check-in](https://github.com/user-attachments/assets/3b2ee005-d395-4504-a84f-10b242e077b3)
+
+### Personalized Plan
+
+![Rise Plan](https://github.com/user-attachments/assets/a6c26e58-c90e-4b37-b2a1-e356258747b7)
+
+### Progress & History
+
+![Rise History](https://github.com/user-attachments/assets/ef59c3fa-1743-4700-ab77-59e8a32feb7d)
+
+![Rise Progress](https://github.com/user-attachments/assets/ec646dad-90c1-43da-9ff1-df36ecf73bfc)
+
+![Rise Details](https://github.com/user-attachments/assets/1c6bfb5d-63cc-41de-9d30-49511a2f5192)
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- npm
+- Supabase project
+- Groq API key
+
+### Installation
 
 ```bash
+git clone YOUR_REPOSITORY_URL
+cd rise
 npm install
 ```
 
-Inicia el entorno de desarrollo:
+### Environment Variables
 
-```bash
-npm run dev
-```
-
-La aplicación estará disponible en:
-
-```text
-http://localhost:3000
-```
-
-## Variables de entorno
-
-Crea un archivo `.env.local` con las variables necesarias para Supabase y Groq.
+Create a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
@@ -131,9 +146,15 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 GROQ_API_KEY=
 ```
 
-## Verificación
+### Run Locally
 
-Antes de publicar cambios:
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality Checks
 
 ```bash
 npm run lint
@@ -141,57 +162,16 @@ npm run build
 npx knip
 ```
 
-## Estado del proyecto
+## Project Status
 
-Rise v1 incluye el flujo completo:
+**Rise v1 — Functional**
 
-```text
-Check-in
-✓
+The first version includes the complete application flow: check-in, AI-generated plans, action tracking, plan management, history, progress details, authentication, notifications, and responsive layouts.
 
-Generación de plan
-✓
+---
 
-Seguimiento diario
-✓
-
-Completar / cancelar
-✓
-
-Historial
-✓
-
-Detalle de planes
-✓
-
-Eliminación
-✓
-
-Autenticación
-✓
-
-Notificaciones
-✓
-
-Responsive
-✓
-```
-
-## Idea detrás de Rise
-
-Rise no busca que completes todo perfectamente.
-
-Busca ayudarte a identificar qué pequeñas acciones puedes realizar hoy, cuáles fueron más difíciles y qué puedes aprender de cada ciclo para construir el siguiente de una forma más realista.
-
-## Capturas
-
-<img width="1793" height="874" alt="Captura de pantalla 2026-09-24 024429" src="https://github.com/user-attachments/assets/3b2ee005-d395-4504-a84f-10b242e077b3" />
-<img width="1685" height="863" alt="Captura de pantalla 2026-09-24 024417" src="https://github.com/user-attachments/assets/a6c26e58-c90e-4b37-b2a1-e356258747b7" />
-<img width="1715" height="895" alt="Captura de pantalla 2026-09-24 024402" src="https://github.com/user-attachments/assets/ef59c3fa-1743-4700-ab77-59e8a32feb7d" />
-<img width="1685" height="893" alt="Captura de pantalla 2026-09-24 024344" src="https://github.com/user-attachments/assets/ec646dad-90c1-43da-9ff1-df36ecf73bfc" />
-<img width="1782" height="865" alt="Captura de pantalla 2026-09-24 024251" src="https://github.com/user-attachments/assets/1c6bfb5d-63cc-41de-9d30-49511a2f5192" />
+*Rise is built around a simple idea: progress doesn't have to be perfect to be meaningful.*
 
 
-## Vercel URL
 
-https://rise-inky-rho.vercel.app
+
