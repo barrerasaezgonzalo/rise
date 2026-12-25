@@ -2,11 +2,15 @@
 
 import { useAuth } from "@/app/hooks/useAuth";
 import { Logo } from "../components/UI/Logo";
+import { Dock } from "../components/UI/Dock";
 
 export default function Login() {
   const { loginWithGoogle } = useAuth();
 
   return (
+    <> <div className="group fixed left-0 top-1/2 z-50 -translate-y-1/2">
+        <Dock />
+      </div>
     <main className="min-h-screen relative flex items-center justify-center p-4 bg-slate-900 font-sans">
       <div
         className="absolute inset-0 bg-cover bg-center opacity-90 blur-[2px]"
@@ -46,6 +50,6 @@ export default function Login() {
           </button>
         </div>
       </div>
-    </main>
+    </main></>
   );
 }
