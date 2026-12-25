@@ -1,8 +1,4 @@
-type PlanStatus =
-  | "preview"
-  | "active"
-  | "completed"
-  | "abandoned";
+type PlanStatus = "preview" | "active" | "completed" | "abandoned";
 export type TaskStatus = "pending" | "completed" | "rejected";
 export type RiseView =
   "checkin" | "preview" | "active" | "completed" | "abandoned" | "history";

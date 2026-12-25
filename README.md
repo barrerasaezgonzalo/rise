@@ -1,5 +1,3 @@
-
-
 # Rise 🌿
 
 **Small actions. Real progress.**
@@ -52,14 +50,14 @@ Each cycle provides information that can help make the next plan more realistic.
 
 ## Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | Next.js, React, TypeScript |
-| Styling | Tailwind CSS |
-| Backend & Database | Supabase, PostgreSQL |
-| Authentication | Supabase Auth, Google |
-| AI | Groq |
-| Icons | Lucide React |
+| Category           | Technologies               |
+| ------------------ | -------------------------- |
+| Frontend           | Next.js, React, TypeScript |
+| Styling            | Tailwind CSS               |
+| Backend & Database | Supabase, PostgreSQL       |
+| Authentication     | Supabase Auth, Google      |
+| AI                 | Groq                       |
+| Icons              | Lucide React               |
 
 ## Architecture
 
@@ -170,8 +168,4 @@ The first version includes the complete application flow: check-in, AI-generated
 
 ---
 
-*Rise is built around a simple idea: progress doesn't have to be perfect to be meaningful.*
-
-
-
-
+_Rise is built around a simple idea: progress doesn't have to be perfect to be meaningful._

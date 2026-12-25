@@ -84,10 +84,11 @@ export function PlanHistory() {
                         </div>
                         <div className="flex ml-auto items-center gap-2 mt-4 md:mt-0">
                           <span
-                            className={`px-2.5 py-1 rounded-lg text-xs font-medium ${plan.status === "completed"
-                              ? "bg-emerald-500/20 text-emerald-800 border border-emerald-700/20"
-                              : "bg-rose-100 text-rose-500/80 border border-rose-200"
-                              }`}
+                            className={`px-2.5 py-1 rounded-lg text-xs font-medium ${
+                              plan.status === "completed"
+                                ? "bg-emerald-500/20 text-emerald-800 border border-emerald-700/20"
+                                : "bg-rose-100 text-rose-500/80 border border-rose-200"
+                            }`}
                           >
                             {plan.status === "completed"
                               ? "Completado"
@@ -130,12 +131,13 @@ export function PlanHistory() {
                                 </p>
                               </div>
                               <span
-                                className={`px-2 py-0.5 mt-2 md:mt-0 ml-auto rounded-md font-medium text-[10px] ${task.status === "completed"
-                                  ? "bg-emerald-100 text-emerald-900"
-                                  : task.status === "rejected"
-                                    ? "bg-rose-100 text-rose-500/80"
-                                    : "bg-neutral-200 text-neutral-600"
-                                  }`}
+                                className={`px-2 py-0.5 mt-2 md:mt-0 ml-auto rounded-md font-medium text-[10px] ${
+                                  task.status === "completed"
+                                    ? "bg-emerald-100 text-emerald-900"
+                                    : task.status === "rejected"
+                                      ? "bg-rose-100 text-rose-500/80"
+                                      : "bg-neutral-200 text-neutral-600"
+                                }`}
                               >
                                 {task.status === "completed"
                                   ? "Realizado"

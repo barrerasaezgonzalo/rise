@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Rise",
+  description:
+    "A personal wellness application that turns how you feel into small, concrete, and realistic actions.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

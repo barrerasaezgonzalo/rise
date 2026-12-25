@@ -7,6 +7,7 @@ import { Header } from "./components/UI/Header";
 import { usePlanView } from "./hooks/usePlanView";
 import { useActivePlan } from "./hooks/useActivePlan";
 import { Loading } from "./components/UI/Loading";
+import { Dock } from "./components/UI/Dock";
 
 export default function Home() {
   const router = useRouter();
@@ -37,6 +38,9 @@ export default function Home() {
         <Header />
         <Logo />
         {currentView}
+      </div>
+      <div className="group fixed left-0 top-1/2 z-50 -translate-y-1/2">
+        <Dock />
       </div>
     </main>
   );
